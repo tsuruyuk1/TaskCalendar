@@ -2,38 +2,36 @@ package ru.university.taskcalendar.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import ru.university.taskcalendar.R
-import ru.university.taskcalendar.data.AppDatabase
 
 /**
- * Главный экран: список задач из базы данных Room.
- * Пока Activity обращается к DAO напрямую — на этапе 4 это будет вынесено в ViewModel/Repository.
+ * Главный экран (View в MVVM). Отвечает только за отображение:
+ * подписывается на данные ViewModel и показывает их. Прямых обращений к базе здесь нет.
  */
 class MainActivity : AppCompatActivity() {
 
-    private val dao by lazy { AppDatabase.getInstance(this).taskDao() }
-    private lateinit var adapter: TaskAdapter
-    private lateinit var tvEmpty: TextView
+    // by viewModels(): ViewModel привязана к этому экрану. При повороте Activity пересоздаётся,
+    // а ViewModel остаётся прежней.
+    private val viewModel: TaskViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        Log.d(TAG, "MainActivity.onCreate (ViewModel: ${viewModel.hashCode()})")
 
-        tvEmpty = findViewById(R.id.tvEmpty)
+        val tvEmpty = findViewById<TextView>(R.id.tvEmpty)
 
-        adapter = TaskAdapter(emptyList()) { task ->
+        val adapter = TaskAdapter { task ->
             val intent = Intent(this, TaskDetailActivity::class.java)
             intent.putExtra(TaskDetailActivity.EXTRA_TASK_ID, task.id)
             startActivity(intent)
@@ -43,24 +41,15 @@ class MainActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
+        // Подписка: лямбда вызывается при первом получении данных и при каждом изменении таблицы tasks
+        viewModel.tasks.observe(this) { tasks ->
+            Log.d(TAG, "observe: получено задач — ${tasks.size}")
+            adapter.submitList(tasks)
+            tvEmpty.visibility = if (tasks.isEmpty()) View.VISIBLE else View.GONE
+        }
+
         findViewById<FloatingActionButton>(R.id.fabAdd).setOnClickListener {
             startActivity(Intent(this, AddTaskActivity::class.java))
-        }
-    }
-
-    /** Перечитываем данные при каждом возвращении на экран (после отладочного экрана, формы и т. д.). */
-    override fun onResume() {
-        super.onResume()
-        loadTasks()
-    }
-
-    private fun loadTasks() {
-        lifecycleScope.launch {
-            // Запрос к БД — в потоке для ввода-вывода (Dispatchers.IO), а не в главном (UI) потоке
-            val tasks = withContext(Dispatchers.IO) { dao.getAll() }
-            // После withContext мы снова в главном потоке — можно трогать View
-            adapter.submitTasks(tasks)
-            tvEmpty.visibility = if (tasks.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
@@ -77,4 +66,8 @@ class MainActivity : AppCompatActivity() {
             }
             else -> super.onOptionsItemSelected(item)
         }
+
+    private companion object {
+        const val TAG = "TaskVM"
+    }
 }

@@ -3,16 +3,14 @@ package ru.university.taskcalendar.ui
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import androidx.activity.viewModels
 import ru.university.taskcalendar.R
-import ru.university.taskcalendar.data.AppDatabase
 import ru.university.taskcalendar.util.displayDateTime
 
-/** Экран деталей задачи. Получает id через Intent и загружает задачу из базы данных. */
+/** Экран деталей задачи. Получает id через Intent, остальное — через ViewModel. */
 class TaskDetailActivity : UpNavigationActivity() {
+
+    private val viewModel: TaskViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,17 +18,14 @@ class TaskDetailActivity : UpNavigationActivity() {
         enableUpNavigation()
 
         val taskId = intent.getLongExtra(EXTRA_TASK_ID, -1L)
-        val dao = AppDatabase.getInstance(this).taskDao()
+        viewModel.selectTask(taskId)
 
-        lifecycleScope.launch {
-            val task = withContext(Dispatchers.IO) { dao.getById(taskId) }
-
+        viewModel.selectedTask.observe(this) { task ->
             if (task == null) {
-                Toast.makeText(this@TaskDetailActivity, R.string.task_not_found, Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.task_not_found, Toast.LENGTH_SHORT).show()
                 finish()
-                return@launch
+                return@observe
             }
-
             findViewById<TextView>(R.id.tvDetailTitle).text = task.title
             findViewById<TextView>(R.id.tvDetailDate).text =
                 getString(R.string.detail_date, task.displayDateTime())

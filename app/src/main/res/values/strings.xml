@@ -21,7 +21,7 @@
     <!-- Отладочный экран (этап 3) -->
     <string name="title_debug">Отладка базы данных</string>
     <string name="debug_add">Добавить тестовые задачи</string>
-    <string name="debug_read">Прочитать все (Logcat)</string>
+    <string name="debug_read">Вывести список в Logcat</string>
     <string name="debug_update">Переключить «выполнена» у первой</string>
     <string name="debug_delete_first">Удалить первую задачу</string>
     <string name="debug_clear">Очистить таблицу</string>
