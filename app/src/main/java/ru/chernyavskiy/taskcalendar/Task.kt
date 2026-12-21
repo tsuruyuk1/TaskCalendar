@@ -1,7 +1,8 @@
 package ru.chernyavskiy.taskcalendar
 
+@androidx.room.Entity(tableName = "tasks")
 data class Task(
-    val id: Long = 0,
+    @androidx.room.PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
     val description: String = "",
     val date: String,
