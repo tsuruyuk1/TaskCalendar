@@ -16,6 +16,10 @@ class TaskViewModel(app: Application, val state: SavedStateHandle) : AndroidView
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val counts = date.map { it.take(7) }.distinctUntilChanged().flatMapLatest(repo::counts)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    // После принудительной остановки Android снимает сигналы до следующего запуска.
+    fun restoreReminders() = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        repo.restoreReminders()
+    }
     fun addTask(task: Task, done: () -> Unit) = updateTask(task.copy(id = 0), done)
     fun updateTask(task: Task, done: () -> Unit = {}) = viewModelScope.launch {
         repo.save(task)

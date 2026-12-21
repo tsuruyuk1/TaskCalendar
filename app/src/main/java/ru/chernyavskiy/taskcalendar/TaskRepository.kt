@@ -13,6 +13,8 @@ class TaskRepository(private val db: AppDatabase, private val reminders: Reminde
         added.forEach(reminders::schedule)
         return added.size
     }
+    suspend fun restoreReminders() = all.first().forEach(reminders::schedule)
+
     fun day(date: String) = dao.day(date)
     fun counts(month: String) = dao.counts(month)
     suspend fun find(id: Long) = dao.find(id)

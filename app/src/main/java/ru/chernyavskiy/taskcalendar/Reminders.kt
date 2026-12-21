@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
 import java.time.*
 
 fun Task.trigger(): Long? = if (isDone || time.isBlank()) null else
@@ -69,7 +68,7 @@ class ReminderReceiver : BroadcastReceiver() {
             try {
                 val id = intent.data?.lastPathSegment?.toLongOrNull()
                 if (id == null) {
-                    app.repository.all.first().forEach(app.reminders::schedule)
+                    app.repository.restoreReminders()
                 } else {
                     val task = app.repository.find(id) ?: return@launch
                     // Игнорируем устаревший сигнал после переноса времени.

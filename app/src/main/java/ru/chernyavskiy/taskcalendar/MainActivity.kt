@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
         ui = MainBinding.inflate(layoutInflater)
         setContentView(ui.root)
         settings()
+        if (savedInstanceState == null) vm.restoreReminders()
         val prefs = getSharedPreferences("prefs", MODE_PRIVATE)
         if (android.os.Build.VERSION.SDK_INT >= 33 && !prefs.contains("asked")) {
             prefs.edit().putBoolean("asked", true).apply()
