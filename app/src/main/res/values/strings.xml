@@ -1,3 +1,20 @@
-<resources><string name="app_name">Календарь задач</string><string name="sample">Лекция
-Практика
-Семинар</string><string name="add">Добавить задачу</string></resources>
+<resources>
+    <string name="app_name">Календарь задач</string>
+    <string name="add">Новая задача</string>
+    <string name="edit">Детали задачи</string>
+    <string name="name">Название</string>
+    <string name="description">Описание</string>
+    <string name="date">Дата</string>
+    <string name="time">Указать время</string>
+    <string name="clear">Без напоминания</string>
+    <string name="back">Назад</string>
+    <string name="done">Выполнено</string>
+    <string name="save">Сохранить</string>
+    <string name="required">Введите название задачи</string>
+    <string name="category">Категория</string>
+    <string name="priority">Приоритет</string>
+    <string-array name="category"><item>Личное</item><item>Учёба</item><item>Работа</item><item>Здоровье</item></string-array>
+    <string-array name="priority"><item>Низкий</item><item>Обычный</item><item>Высокий</item></string-array>
+    <string name="remove">Удалить задачу «%1$s»?</string>
+    <string name="delete">Удалить</string>
+</resources>

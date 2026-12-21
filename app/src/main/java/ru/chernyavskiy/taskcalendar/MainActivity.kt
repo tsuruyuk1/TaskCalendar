@@ -19,8 +19,8 @@ class MainActivity : AppCompatActivity() {
         val adapter = TaskAdapter({ edit(it.id) }, { vm.updateTask(it) })
         ui.tasks.layoutManager = LinearLayoutManager(this)
         ui.tasks.adapter = adapter
+        ui.tasks.enableDelete(adapter) { vm.deleteTask(it) }
         ui.add.setOnClickListener { edit(0) }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { vm.tasks.collect { adapter.submitList(it) } } }
     }
 }
-class AddEditTaskActivity : AppCompatActivity()
