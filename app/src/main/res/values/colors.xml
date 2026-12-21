@@ -1,8 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#3F51B5</color>
-    <color name="primary_container">#DDE1FF</color>
-    <color name="on_primary_container">#00164F</color>
-    <color name="white">#FFFFFF</color>
-    <color name="ic_launcher_background">#3F51B5</color>
+    <color name="accent">#5646CA</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="background">#F5F5FC</color>
+    <color name="selected">#E2DEFF</color>
+    <color name="personal">#5646CA</color>
+    <color name="study">#006D66</color>
+    <color name="work">#964D00</color>
+    <color name="health">#236199</color>
+    <color name="late">#B22C40</color>
+    <bool name="light">true</bool>
 </resources>

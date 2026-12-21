@@ -1,33 +1,56 @@
 <resources>
+    <string name="cancel">Отмена</string>
     <string name="app_name">Календарь задач</string>
-
-    <!-- Заголовки экранов -->
-    <string name="title_add_task">Новая задача</string>
-    <string name="title_task_detail">Детали задачи</string>
-
-    <!-- Главный экран -->
-    <string name="add_task">Добавить задачу</string>
-    <string name="status_done">Выполнена</string>
-    <string name="status_pending">Не выполнена</string>
-
-    <!-- Детали -->
-    <string name="detail_date">Дата: %1$s</string>
-    <string name="task_not_found">Задача не найдена</string>
-
-    <string name="no_description">Без описания</string>
-    <string name="empty_tasks">Задач пока нет.\nДобавьте тестовые данные через меню ⋮ → «Отладка БД».</string>
-    <string name="menu_debug">Отладка БД</string>
-
-    <!-- Отладочный экран (этап 3) -->
-    <string name="title_debug">Отладка базы данных</string>
-    <string name="debug_add">Добавить тестовые задачи</string>
-    <string name="debug_read">Вывести список в Logcat</string>
-    <string name="debug_update">Переключить «выполнена» у первой</string>
-    <string name="debug_delete_first">Удалить первую задачу</string>
-    <string name="debug_clear">Очистить таблицу</string>
-    <string name="debug_empty">База пуста</string>
-    <string name="debug_summary">Всего задач: %1$d, на сегодня: %2$d</string>
-
-    <!-- Заглушка экрана добавления -->
-    <string name="add_task_placeholder">Здесь будет форма добавления задачи (этап 5)</string>
+    <string name="add">Новая задача</string>
+    <string name="edit">Детали задачи</string>
+    <string name="name">Название</string>
+    <string name="description">Описание</string>
+    <string name="date">Дата</string>
+    <string name="time">Указать время</string>
+    <string name="clear">Без напоминания</string>
+    <string name="back">Назад</string>
+    <string name="done">Выполнено</string>
+    <string name="save">Сохранить</string>
+    <string name="required">Введите название задачи</string>
+    <string name="category">Категория</string>
+    <string name="priority">Приоритет</string>
+    <string-array name="category"><item>Личное</item><item>Учёба</item><item>Работа</item><item>Здоровье</item></string-array>
+    <string-array name="priority"><item>Низкий</item><item>Обычный</item><item>Высокий</item></string-array>
+    <string name="remove">Удалить задачу «%1$s»?</string>
+    <string name="delete">Удалить</string>
+    <string name="calendar">Календарь</string>
+    <string name="list">Все задачи</string>
+    <string name="settings">Настройки</string>
+    <string name="today">Сегодня</string>
+    <string name="prev">Предыдущий месяц</string>
+    <string name="next">Следующий месяц</string>
+    <string name="search">Поиск по названию</string>
+    <string name="filter">Сортировка и фильтры</string>
+    <string name="summary">Готово %1$d из %2$d   ·   Осталось %3$d</string>
+    <string name="empty">Задач пока нет. Нажмите «+», чтобы добавить первую.</string>
+    <string name="missing">Нет совпадений. Измените запрос или фильтры.</string>
+    <string name="theme">Оформление</string>
+    <string name="exact">Настройки напоминаний</string>
+    <string name="exportFile">Экспорт в JSON</string>
+    <string name="importFile">Импорт из JSON</string>
+    <string name="about">О приложении</string>
+    <string name="sort">Сортировка</string>
+    <string name="group">Категория</string>
+    <string name="status">Статус</string>
+    <string-array name="theme"><item>Системная тема</item><item>Светлая тема</item><item>Тёмная тема</item></string-array>
+    <string-array name="sort"><item>По дате и времени</item><item>По алфавиту</item><item>Сначала невыполненные</item></string-array>
+    <string-array name="group"><item>Все категории</item><item>Личное</item><item>Учёба</item><item>Работа</item><item>Здоровье</item></string-array>
+    <string-array name="status"><item>Все задачи</item><item>Активные</item><item>Выполненные</item><item>Просроченные</item></string-array>
+    <string-array name="week"><item>Пн</item><item>Вт</item><item>Ср</item><item>Чт</item><item>Пт</item><item>Сб</item><item>Вс</item></string-array>
+    <string name="day_count">%1$s, задач %2$d</string>
+    <string name="about_text">Календарь задач · 1.0.0\nПроект по дисциплине «Мобильные приложения».\n\nЗадачи хранятся на устройстве. Подчёркнутые числа обозначают дни с задачами. Проведите по карточке для удаления. Время запускает напоминание. Импорт добавляет записи без полных дубликатов.</string>
+    <string name="alarm_info">Для своевременных напоминаний включите уведомления и разрешите точные сигналы. Без точных сигналов возможна задержка.</string>
+    <string name="notifications">Уведомления</string>
+    <string name="alarms">Точные сигналы</string>
+    <string name="error_file">Не удалось обработать файл. Проверьте формат и доступ.</string>
+    <string name="exported">Файл сохранён</string>
+    <string name="imported">Добавлено задач — %1$d</string>
+    <string name="details">%1$s  %2$s\n%3$s  ·  %4$s%5$s</string>
+    <string name="late">  ·  Просрочено</string>
+    <string name="permission_hint">Проверьте доступ к уведомлениям и точным сигналам в настройках</string>
 </resources>
