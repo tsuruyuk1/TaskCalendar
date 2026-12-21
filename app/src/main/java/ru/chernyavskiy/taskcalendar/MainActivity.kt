@@ -139,7 +139,7 @@ class MainActivity : AppCompatActivity() {
                 .setPositiveButton(android.R.string.ok) { _, _ ->
                     keys.forEach { (key, spinner) -> vm.state[key] = spinner.selectedItemPosition }
                     draw(vm.tasks.value)
-                }.setNegativeButton(android.R.string.cancel, null).show()
+                }.setNegativeButton(R.string.cancel, null).show()
         }
     }
 

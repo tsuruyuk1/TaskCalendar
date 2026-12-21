@@ -74,6 +74,13 @@ class AddEditTaskActivity : AppCompatActivity() {
                 save.isEnabled = false
                 val task = Task(id, title, description.text.toString(), day.toString(), hour,
                     done.isChecked, category.selectedItemPosition, priority.selectedItemPosition)
+                if (task.trigger()?.let { it > System.currentTimeMillis() } == true &&
+                    (!getSystemService(NotificationManager::class.java).areNotificationsEnabled() ||
+                        (android.os.Build.VERSION.SDK_INT >= 31 &&
+                            !getSystemService(AlarmManager::class.java).canScheduleExactAlarms()))) {
+                    android.widget.Toast.makeText(this@AddEditTaskActivity, R.string.permission_hint,
+                        android.widget.Toast.LENGTH_LONG).show()
+                }
                 if (id == 0L) vm.addTask(task) { finish() } else vm.updateTask(task) { finish() }
             }
         }

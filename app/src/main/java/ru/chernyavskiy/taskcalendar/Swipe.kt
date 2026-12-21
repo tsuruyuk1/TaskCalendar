@@ -13,7 +13,7 @@ fun RecyclerView.enableDelete(adapter: TaskAdapter, delete: (Task) -> Unit) {
             MaterialAlertDialogBuilder(context)
                 .setTitle(context.getString(R.string.remove, task.title))
                 .setPositiveButton(R.string.delete) { _, _ -> delete(task) }
-                .setNegativeButton(android.R.string.cancel, null).show()
+                .setNegativeButton(R.string.cancel, null).show()
         }
     }).attachToRecyclerView(this)
 }

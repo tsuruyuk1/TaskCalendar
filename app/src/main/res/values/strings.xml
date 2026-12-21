@@ -1,4 +1,5 @@
 <resources>
+    <string name="cancel">Отмена</string>
     <string name="app_name">Календарь задач</string>
     <string name="add">Новая задача</string>
     <string name="edit">Детали задачи</string>
