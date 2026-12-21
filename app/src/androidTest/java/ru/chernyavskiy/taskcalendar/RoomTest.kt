@@ -10,7 +10,8 @@ import org.junit.Test
 class RoomTest {
     @Test fun crudAndCounts() = runBlocking {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        Room.inMemoryDatabaseBuilder(ctx, AppDatabase::class.java).build().use { db ->
+        val db = Room.inMemoryDatabaseBuilder(ctx, AppDatabase::class.java).build()
+        try {
             val dao = db.tasks()
             val item = Task(title = "Защита", date = "2028-02-29")
             val id = dao.insert(item)
@@ -21,6 +22,6 @@ class RoomTest {
             assertTrue(dao.find(id)!!.isDone)
             dao.delete(stored)
             assertTrue(dao.all().first().isEmpty())
-        }
+        } finally { db.close() }
     }
 }

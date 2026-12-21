@@ -14,4 +14,11 @@
     <dimen name="size_23sp">23sp</dimen>
     <dimen name="size_14sp">14sp</dimen>
     <dimen name="size_10dp">10dp</dimen>
+    <dimen name="size_44dp">44dp</dimen>
+    <dimen name="size_16sp">16sp</dimen>
+    <dimen name="size_24sp">24sp</dimen>
+    <dimen name="size_19sp">19sp</dimen>
+    <dimen name="size_15sp">15sp</dimen>
+    <dimen name="size_8dp">8dp</dimen>
+    <dimen name="size_26sp">26sp</dimen>
 </resources>
