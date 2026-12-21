@@ -27,6 +27,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         ui = MainBinding.inflate(layoutInflater)
         setContentView(ui.root)
+        val prefs = getSharedPreferences("prefs", MODE_PRIVATE)
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !prefs.contains("asked")) {
+            prefs.edit().putBoolean("asked", true).apply()
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
         with(ui) {
             tasks.layoutManager = LinearLayoutManager(this@MainActivity)
             tasks.adapter = items
