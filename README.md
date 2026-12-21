@@ -28,7 +28,9 @@
 
 ## Установка и сборка
 
-Имя подписанного установочного файла — `TaskCalendar-v1.0.0.apk`. Установка через Android SDK Platform Tools выполняется командой `adb install -r TaskCalendar-v1.0.0.apk`. Если уже установлена сборка с другой подписью, экспортируйте данные перед сменой варианта приложения.
+[Скачать подписанный APK версии 1.0.0](https://github.com/tsuruyuk1/TaskCalendar-Android/releases/download/v1.0.0/TaskCalendar-v1.0.0.apk)
+
+Установка через Android SDK Platform Tools выполняется командой `adb install -r TaskCalendar-v1.0.0.apk`. Если уже установлена сборка с другой подписью, экспортируйте данные перед сменой варианта приложения.
 
 Для разработки откройте корневую папку с `settings.gradle.kts` в Android Studio. Выберите Gradle JDK 21, установите Android SDK Platform 34 и Build Tools 34.0.0. Дождитесь Gradle Sync, выберите модуль app и устройство API 26 или новее, затем нажмите Run. Первая сборка загружает зависимости.
 
