@@ -42,4 +42,14 @@
     <string-array name="status"><item>Все задачи</item><item>Активные</item><item>Выполненные</item><item>Просроченные</item></string-array>
     <string-array name="week"><item>Пн</item><item>Вт</item><item>Ср</item><item>Чт</item><item>Пт</item><item>Сб</item><item>Вс</item></string-array>
     <string name="day_count">%1$s, задач %2$d</string>
+    <string name="about_text">Календарь задач · 1.0.0\nПроект по дисциплине «Мобильные приложения».\n\nЗадачи хранятся на устройстве. Подчёркнутые числа обозначают дни с задачами. Проведите по карточке для удаления. Время запускает напоминание. Импорт добавляет записи без полных дубликатов.</string>
+    <string name="alarm_info">Для своевременных напоминаний включите уведомления и разрешите точные сигналы. Без точных сигналов возможна задержка.</string>
+    <string name="notifications">Уведомления</string>
+    <string name="alarms">Точные сигналы</string>
+    <string name="error_file">Не удалось обработать файл. Проверьте формат и доступ.</string>
+    <string name="exported">Файл сохранён</string>
+    <string name="imported">Добавлено задач — %1$d</string>
+    <string name="details">%1$s  %2$s\n%3$s  ·  %4$s%5$s</string>
+    <string name="late">  ·  Просрочено</string>
+    <string name="permission_hint">Проверьте доступ к уведомлениям и точным сигналам в настройках</string>
 </resources>

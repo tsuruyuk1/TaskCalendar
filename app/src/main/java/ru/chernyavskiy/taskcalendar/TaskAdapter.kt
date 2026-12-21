@@ -16,7 +16,16 @@ class TaskAdapter(val open: (Task) -> Unit, val toggle: (Task) -> Unit) :
     override fun onBindViewHolder(holder: Holder, position: Int) = with(holder.ui) {
         val task = getItem(position)
         title.text = task.title
-        info.text = task.date
+        val ctx = root.context
+        val colors = intArrayOf(R.color.personal, R.color.study, R.color.work, R.color.health)
+        val late = task.overdue()
+        title.paint.isStrikeThruText = task.isDone
+        root.alpha = if (task.isDone) 0.72f else 1f
+        info.setTextColor(ctx.getColor(if (late) R.color.late else colors[task.category]))
+        info.text = ctx.getString(R.string.details, java.time.LocalDate.parse(task.date).format(displayDate),
+            task.time, ctx.resources.getStringArray(R.array.category)[task.category],
+            ctx.resources.getStringArray(R.array.priority)[task.priority],
+            if (late) ctx.getString(R.string.late) else "")
         done.isChecked = task.isDone
         done.contentDescription = task.title
         done.setOnClickListener { toggle(task.copy(isDone = !task.isDone)) }

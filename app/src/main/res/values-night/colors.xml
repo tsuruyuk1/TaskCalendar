@@ -1,0 +1,13 @@
+<resources>
+    <color name="accent">#BEB5FF</color>
+    <color name="on_accent">#251969</color>
+    <color name="card">#24252E</color>
+    <color name="background">#14151B</color>
+    <color name="selected">#47416B</color>
+    <color name="personal">#BEB5FF</color>
+    <color name="study">#6CDFCE</color>
+    <color name="work">#FFC186</color>
+    <color name="health">#96CBFF</color>
+    <color name="late">#FFA2AB</color>
+    <bool name="light">false</bool>
+</resources>
